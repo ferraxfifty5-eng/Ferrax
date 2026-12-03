@@ -1,4 +1,11 @@
 import { InnerPage } from "@/components/inner-page";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Pricing and Engagement Scope",
+  "Review indicative FERRAX digital growth packages. AI data annotation and pilot pricing are agreed after project scope review.",
+  "/pricing",
+);
 
 const plans: Array<[string, string, string, string[]]> = [
   ["Foundation", "Starting from Rs 20,000/month", "For businesses building their digital foundation.", ["Digital strategy", "Competitor analysis", "Google Business optimization", "Social media", "12 posts", "4 Reels", "Basic local SEO", "Analytics", "Monthly reporting"]],

@@ -1,6 +1,13 @@
 import { InnerPage } from "@/components/inner-page";
 import { blogPosts } from "@/lib/content";
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Digital Growth and Technology Resources",
+  "Practical FERRAX resources for digital marketing, SEO, automation, websites and operational clarity.",
+  "/resources",
+);
 
 export default function ResourcesPage() {
   return (

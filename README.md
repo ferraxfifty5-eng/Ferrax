@@ -37,13 +37,17 @@ Lead delivery:
 - `RESEND_API_KEY`: server-only Resend API key.
 - `RESEND_FROM_EMAIL`: verified sender address for Resend.
 - `RESEND_TO_EMAIL`: notification recipient address.
-- `CONTACT_WEBHOOK_URL`: optional additional endpoint for form submissions.
+- `CONTACT_WEBHOOK_URL`: optional endpoint for form submissions and secure sample-file intake.
 
-This project is intentionally set up to avoid exposing secrets in client code. The contact form validates input server-side before forwarding any submission.
+This project is intentionally set up to avoid exposing secrets in client code. Contact and AI project enquiries are validated server-side. If no delivery provider is configured, submissions are saved to the local JSON store and the form explicitly reports that they were not sent to an external inbox. Local filesystem storage may be ephemeral on serverless hosts; configure a durable provider before relying on stored leads.
+
+AI project sample files are optional and limited to 5 MB (JPEG, PNG, WebP, MP4, MOV, JSON or CSV). They are accepted only when `CONTACT_WEBHOOK_URL` is configured, and the original file is forwarded to that endpoint as multipart form data with a `submission` JSON field and a `sampleFile` file field. The upload is not retained by the website. Ensure the webhook is an authenticated, access-controlled intake service before enabling this option.
+
+The pilot form offers a free-text budget range and does not quote or promise fixed pricing. No WhatsApp link is shown because no verified business number is configured in the project.
 
 ## Routes
 
-The site includes the homepage, services, industries, work, process, about, pricing, resources, blog, free growth audit, contact, and draft legal pages. Placeholder content remains where real business proof has not yet been supplied.
+The site includes the homepage, AI data services, technology, digital growth, services, industries, work, process, about, pricing, resources, blog, free growth audit, contact, and draft legal pages. Placeholder content remains where real business proof has not yet been supplied.
 
 ## Recommended production checklist
 

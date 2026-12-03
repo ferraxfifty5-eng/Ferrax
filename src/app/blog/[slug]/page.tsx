@@ -14,15 +14,21 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
   const { slug } = await params;
   const post = blogPosts.find((item) => item.slug === slug);
   if (!post) return {};
+  const seoTitle = post.seoTitle.replace(/\s*\|\s*FERRAX$/i, "");
   return {
-    title: `${post.seoTitle} | FERRAX`,
+    title: seoTitle,
     description: post.metaDescription,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
-      title: post.seoTitle,
+      title: `${seoTitle} | FERRAX`,
       description: post.metaDescription,
       type: "article",
       ...(post.featuredImage ? { images: [post.featuredImage] } : {}),
+    },
+    twitter: {
+      card: "summary",
+      title: `${seoTitle} | FERRAX`,
+      description: post.metaDescription,
     },
   };
 }

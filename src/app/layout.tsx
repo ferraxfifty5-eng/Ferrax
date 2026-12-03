@@ -7,14 +7,16 @@ import "./globals.css";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ferrax.in";
 
 export const metadata: Metadata = {
-  title: "FERRAX | Digital Growth x Technology x Automation",
+  title: {
+    default: "Digital Growth, Technology & Automation",
+    template: "%s | FERRAX",
+  },
   description:
-    "FERRAX builds connected digital systems that attract, convert and retain customers.",
+    "FERRAX delivers AI data annotation, quality assurance, technology partnerships, digital growth and business automation.",
   metadataBase: new URL(siteUrl),
-  alternates: { canonical: "/" },
   openGraph: {
     title: "FERRAX",
-    description: "Digital Growth x Technology x Automation.",
+    description: "AI data annotation, quality assurance, technology and digital growth.",
     url: siteUrl,
     siteName: "FERRAX",
     type: "website",
@@ -22,7 +24,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "FERRAX",
-    description: "Digital Growth x Technology x Automation.",
+    description: "AI data annotation, quality assurance, technology and digital growth.",
   },
   icons: {
     icon: [{ url: "/favicon.ico", type: "image/x-icon", sizes: "any" }],
@@ -38,8 +40,8 @@ const organizationSchema = {
   "@type": "Organization",
   name: "FERRAX",
   url: siteUrl,
-  description: "Digital growth, technology and automation for connected customer acquisition systems.",
-  areaServed: ["Coimbatore", "Tamil Nadu", "India"],
+  description: "AI data annotation, quality assurance, technology and digital growth services.",
+  areaServed: ["United States", "United Kingdom", "United Arab Emirates", "Europe", "India"],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

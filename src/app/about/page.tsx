@@ -1,5 +1,19 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { InnerPage } from "@/components/inner-page";
+
+export const metadata: Metadata = {
+	title: "Company, Team and Delivery Approach",
+	description: "Learn about FERRAX, its pilot-first delivery approach, AI data annotation team, quality process and technology and digital growth capabilities.",
+	alternates: { canonical: "/about" },
+	openGraph: {
+		title: "About FERRAX",
+		description: "Our delivery approach, team capabilities and quality process.",
+		url: "/about",
+		type: "website",
+	},
+	twitter: { card: "summary", title: "About FERRAX", description: "Our delivery approach, team capabilities and quality process." },
+};
 
 const capabilities = [
 	{ number: "01", title: "Digital growth", items: "Digital marketing / SEO / Local SEO / Social media / Content / Performance / Lead generation" },
@@ -21,6 +35,21 @@ export default function AboutPage() {
 			title={<>We build the systems that make <em>growth feel possible.</em></>}
 			intro="FERRAX is a digital growth, technology and automation company helping ambitious businesses move from simply being online to building a digital ecosystem that works for them."
 		>
+			<section className="section about-section ai-about-team">
+				<div className="shell ai-team-grid">
+					<div>
+						<p className="eyebrow">AI data delivery</p>
+						<h2>Pilot-first work with <em>clear quality review.</em></h2>
+						<p>For annotation projects, the current delivery structure is three annotation contributors and one quality-control member. The team is available for pilot projects and potential ongoing engagements, subject to project scope and capacity.</p>
+					</div>
+					<div className="ai-team-details">
+						<div><strong>3</strong><span>Annotation contributors</span></div>
+						<div><strong>1</strong><span>Quality-control member</span></div>
+						<p>Relevant tool and workflow exposure includes Kognic, GT Studio, Golden Algo, Canva, LDA and ZEEKR/Bosch workflow. Exposure varies by team member; no active licence, certification or equal experience is implied.</p>
+						<p>Project work starts by aligning the scope, guidelines, review process, pricing and timeline before a paid pilot.</p>
+					</div>
+				</div>
+			</section>
 			<section className="about-intro shell">
 				<div className="about-intro-copy">
 					<p className="eyebrow"><span className="pulse" /> A connected point of view</p>

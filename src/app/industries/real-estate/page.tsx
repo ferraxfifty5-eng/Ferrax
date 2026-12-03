@@ -1,4 +1,11 @@
 import { InnerPage } from "@/components/inner-page";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata(
+	"Real Estate Digital Marketing and Lead Systems",
+	"Connect property content, paid acquisition, landing pages, lead qualification and CRM follow-up into a clearer real-estate enquiry journey.",
+	"/industries/real-estate",
+);
 
 const funnel = ["Google / Meta / SEO", "Property content", "Landing page", "WhatsApp / lead form", "CRM", "Lead qualification", "Sales follow-up", "Site visit", "Conversion"];
 const capabilities = ["Meta Ads for property discovery and demand capture", "Google Ads for high-intent property searches", "Property landing pages with clear enquiry paths", "WhatsApp and lead forms for fast contact", "CRM setup and lead qualification", "Remarketing for considered purchase journeys", "Analytics across enquiry, visit and conversion"];

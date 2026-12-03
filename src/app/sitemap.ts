@@ -5,6 +5,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ferrax.in";
   const paths = [
     "",
+    "/ai-data-services",
+    "/technology",
+    "/digital-growth",
     "/services",
     "/services/digital-marketing",
     "/services/performance-marketing",

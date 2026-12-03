@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { InnerPage } from "@/components/inner-page";
+import { whatsappUrl } from "@/lib/contact";
 
 export default function ContactPage() {
   return (
@@ -10,11 +11,16 @@ export default function ContactPage() {
       eyebrow="Contact / Start a conversation"
       title={
         <>
-          Bring us the <em>growth problem.</em>
+          Let’s talk about <em>your next project.</em>
         </>
       }
-      intro="Tell us what you are building, where the friction is and what you want to make clearer."
+      intro="For general business, partnership and digital growth enquiries, share a little context below. For annotation and AI training data projects, use the dedicated project enquiry form."
     >
+      <section className="shell contact-project-link">
+        <p>Planning an AI data project?</p>
+        <a className="text-link" href="/ai-data-services#pilot-form">Request a Paid Pilot <i aria-hidden="true">-&gt;</i></a>
+        <a className="text-link" href={whatsappUrl} rel="noopener noreferrer" target="_blank">WhatsApp FERRAX: +91 73585 60943 <i aria-hidden="true">-&gt;</i></a>
+      </section>
       <Form title="Contact enquiry" />
     </InnerPage>
   );
@@ -23,6 +29,7 @@ export default function ContactPage() {
 export function Form({ title = "Growth audit request", audit = false }: { title?: string; audit?: boolean }) {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [deliveryStatus, setDeliveryStatus] = useState<"sent" | "local-only" | "partial" | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -103,11 +110,12 @@ export function Form({ title = "Growth audit request", audit = false }: { title?
         body: JSON.stringify(payload),
       });
 
-      const data = (await response.json().catch(() => null)) as { error?: string } | null;
-      if (!response.ok) throw new Error(data?.error ?? "delivery failed");
+      const data = (await response.json().catch(() => null)) as { ok?: boolean; error?: string; delivery?: "sent" | "local-only" | "partial" } | null;
+      if (!response.ok || !data?.ok) throw new Error(data?.error ?? "delivery failed");
 
       form.reset();
       setStatus("success");
+      setDeliveryStatus(data?.delivery ?? "local-only");
       setErrorMessage("");
     } catch (error) {
       setStatus("error");
@@ -215,7 +223,11 @@ export function Form({ title = "Growth audit request", audit = false }: { title?
 
         {status === "success" && (
           <p className="form-success" role="status">
-            <strong>{audit ? "Your Growth Audit Request Has Been Received." : "Your request has been received."}</strong>
+            <strong>{deliveryStatus === "local-only"
+              ? "Your request was saved locally, but was not sent to an external inbox. Please contact FERRAX directly while the delivery integration is being configured."
+              : deliveryStatus === "partial"
+                ? "Your request was saved locally and accepted by at least one delivery provider. Another provider reported an issue; contact FERRAX if you need confirmation."
+                : audit ? "Your Growth Audit Request Has Been Received." : "Your request has been received."}</strong>
           </p>
         )}
 

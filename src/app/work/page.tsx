@@ -1,5 +1,12 @@
 import { InnerPage } from "@/components/inner-page";
 import { caseStudies, featuredClients } from "@/lib/content";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Work and Featured Clients",
+  "Explore FERRAX featured client information. Detailed case studies and verified outcomes are shared only when approved.",
+  "/work",
+);
 
 export default function WorkPage() {
   return (

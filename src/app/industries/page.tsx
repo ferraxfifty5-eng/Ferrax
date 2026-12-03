@@ -1,4 +1,11 @@
 import { InnerPage } from "@/components/inner-page";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Industry Growth Systems",
+  "Explore FERRAX growth systems shaped for real estate, manufacturing, healthcare, education, retail and hospitality.",
+  "/industries",
+);
 
 const industries = [
   ["Real estate", "real-estate", "Property marketing systems, lead qualification and sales follow-up."],
