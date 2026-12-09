@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/inner-page";
+import { HeroVideo } from "@/components/hero-video";
 
 export const metadata: Metadata = {
   title: "AI Data Services | Image & Video Annotation",
@@ -90,16 +91,20 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="hero-visual data-hero-visual" role="img" aria-label="FERRAX image and video annotation workflow with quality review">
-          <div className="visual-noise" /><div className="visual-grid" aria-hidden="true" /><div className="visual-scan" /><div className="visual-sweep" aria-hidden="true" />
-          <div className="visual-header"><span>FERRAX / DATA OPERATIONS</span><span>PILOT-FIRST</span></div>
-          <div className="data-visual-orbit" aria-hidden="true"><span /><span /><span /></div>
-          <div className="data-visual-core"><small>ANNOTATION</small><strong>QUALITY</strong><span>Guideline-led delivery</span></div>
-          <div className="data-node data-node-top">IMAGE <b>01</b></div>
-          <div className="data-node data-node-right">VIDEO <b>02</b></div>
-          <div className="data-node data-node-bottom">QC REVIEW <b>03</b></div>
-          <div className="data-node data-node-left">GUIDELINES <b>00</b></div>
-          <div className="visual-footer"><span>Current team</span><strong>3 annotation / 1 QC</strong></div>
+        <div className="hero-visual data-hero-visual">
+          <div className="hero-video-frame">
+            <HeroVideo />
+            <div className="hero-video-shade" aria-hidden="true" />
+            <div className="hero-video-topline" aria-hidden="true">
+              <span>FERRAX / VISUAL DATA</span>
+              <span className="hero-video-live"><i /> MOTION PREVIEW</span>
+            </div>
+            <div className="hero-video-caption" aria-hidden="true">
+              <span>AI DATA SERVICES</span>
+              <strong>Image &amp; Video Annotation</strong>
+              <small>Structured labelling · Quality review</small>
+            </div>
+          </div>
         </div>
       </section>
 
