@@ -1,5 +1,5 @@
 import { InnerPage } from "@/components/inner-page";
-import { Form } from "@/app/contact/page";
+import { Form } from "@/components/contact-form";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata(

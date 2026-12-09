@@ -39,7 +39,7 @@ export default function TechnologyPage() {
         </div>
         <div className="technology-cta">
           <div><p className="eyebrow">Talk through a project</p><h2>Start with the problem, then agree on <em>scope.</em></h2></div>
-          <Link className="button" href="/contact">Discuss a Partnership <i aria-hidden="true">-&gt;</i></Link>
+          <Link className="button" href="/contact">Discuss a partnership <i aria-hidden="true">-&gt;</i></Link>
         </div>
       </section>
     </InnerPage>

@@ -77,10 +77,15 @@ export function AiProjectForm() {
             <option>Image annotation</option>
             <option>Video annotation</option>
             <option>Bounding box annotation</option>
-            <option>Image classification</option>
             <option>Quality assurance</option>
-            <option>AI training data</option>
             <option>Other AI data services</option>
+          </select>
+        </label>
+        <label>
+          Engagement path
+          <select required defaultValue="Paid pilot" name="engagementType">
+            <option>Paid pilot</option>
+            <option>Ongoing project discussion</option>
           </select>
         </label>
         <label>
@@ -90,7 +95,6 @@ export function AiProjectForm() {
             <option>Image</option>
             <option>Video</option>
             <option>Image and video</option>
-            <option>Other visual or structured data</option>
           </select>
         </label>
         <label>

@@ -3,22 +3,37 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 
-const contactRequiredFields = ["name", "company", "email", "phone", "website", "industry", "service", "budget", "description"];
+const contactRequiredFields = ["name", "company", "email", "phone", "website", "industry", "service", "engagementType", "budget", "description"];
 const auditRequiredFields = ["name", "company", "email", "phone", "website", "industry", "location", "budget", "objective", "channels", "challenge"];
-const aiDataRequiredFields = ["name", "company", "email", "country", "projectType", "datasetType", "dataVolume", "expectedStartDate", "budget", "description"];
+const aiDataRequiredFields = ["name", "company", "email", "country", "projectType", "datasetType", "engagementType", "dataVolume", "expectedStartDate", "budget", "description"];
 const aiDataProjectTypes = new Set([
   "Image annotation",
   "Video annotation",
   "Bounding box annotation",
-  "Image classification",
   "Quality assurance",
-  "AI training data",
   "Other AI data services",
 ]);
 const allowedSampleTypes = new Set(["image/jpeg", "image/png", "image/webp", "video/mp4", "video/quicktime", "application/json", "text/csv", "application/vnd.ms-excel"]);
-const aiDataDatasetTypes = new Set(["Image", "Video", "Image and video", "Other visual or structured data"]);
+const aiDataDatasetTypes = new Set(["Image", "Video", "Image and video"]);
+const contactServices = new Set([
+  "AI Data Services",
+  "Event Promotion & Distribution Operations",
+  "Digital Growth",
+  "Technology",
+  "Automation",
+  "Other Enquiries",
+]);
+const contactEngagementTypes = new Set([
+  "Paid pilot",
+  "Ongoing project discussion",
+  "Paid pilot projects",
+  "Per-approved-listing engagement",
+  "Monthly operational support",
+  "Long-term fulfilment partnership",
+  "Initial discussion",
+]);
 const maxSampleBytes = 5 * 1024 * 1024;
-const maxLengths: Record<string, number> = { name: 100, company: 120, email: 160, website: 200, industry: 100, location: 100, budget: 100, objective: 1000, channels: 1000, challenge: 1000, phone: 40, service: 120, description: 3000, country: 100, projectType: 80, datasetType: 80, dataVolume: 120, expectedStartDate: 40 };
+const maxLengths: Record<string, number> = { name: 100, company: 120, email: 160, website: 200, industry: 100, location: 100, budget: 100, objective: 1000, channels: 1000, challenge: 1000, phone: 40, service: 120, engagementType: 100, description: 3000, country: 100, projectType: 80, datasetType: 80, dataVolume: 120, expectedStartDate: 40 };
 const rateLimitWindowMs = 60_000;
 const configuredRateLimit = Number(process.env.CONTACT_RATE_LIMIT ?? 5);
 const rateLimitMaxRequests = Number.isFinite(configuredRateLimit) && configuredRateLimit > 0 ? Math.floor(configuredRateLimit) : 5;
@@ -111,7 +126,7 @@ async function deliverToResend(submission: Record<string, string>) {
     body: JSON.stringify({
       from: process.env.RESEND_FROM_EMAIL ?? "onboarding@resend.dev",
       to: [process.env.RESEND_TO_EMAIL ?? "thedarkeight8@gmail.com"],
-      subject: `${submission.formType === "growth-audit" ? "Growth audit" : submission.formType === "ai-data-project" ? "AI data project enquiry" : "Contact enquiry"}: ${submission.company}`,
+      subject: `${submission.formType === "growth-audit" ? "Growth audit" : submission.formType === "ai-data-project" ? "AI data project enquiry" : submission.service === "Event Promotion & Distribution Operations" ? "Event operations enquiry" : submission.service === "AI Data Services" ? "AI data enquiry" : "Contact enquiry"}: ${submission.company}`,
       html: `<h2>FERRAX enquiry</h2>${lines}`,
       reply_to: submission.email,
     }),
@@ -280,6 +295,15 @@ export async function POST(request: Request) {
     if (formType === "ai-data-project" && !aiDataDatasetTypes.has(String(body.datasetType))) {
       return NextResponse.json({ error: "Choose a valid dataset type." }, { status: 400 });
     }
+    if (formType === "ai-data-project" && !["Paid pilot", "Ongoing project discussion"].includes(String(body.engagementType))) {
+      return NextResponse.json({ error: "Choose a valid AI data engagement path." }, { status: 400 });
+    }
+    if (formType === "contact" && !contactServices.has(String(body.service))) {
+      return NextResponse.json({ error: "Choose a valid enquiry category." }, { status: 400 });
+    }
+    if (formType === "contact" && !contactEngagementTypes.has(String(body.engagementType))) {
+      return NextResponse.json({ error: "Choose a valid project path." }, { status: 400 });
+    }
     const expectedStartDate = String(body.expectedStartDate ?? "");
     const parsedStartDate = new Date(`${expectedStartDate}T00:00:00.000Z`);
     if (formType === "ai-data-project" && (
@@ -306,6 +330,7 @@ export async function POST(request: Request) {
       country: textField("country"),
       projectType: textField("projectType"),
       datasetType: textField("datasetType"),
+      engagementType: textField("engagementType"),
       dataVolume: textField("dataVolume"),
       expectedStartDate: textField("expectedStartDate"),
       industry: textField("industry"),

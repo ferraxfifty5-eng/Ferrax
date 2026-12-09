@@ -37,7 +37,7 @@ export default function DigitalGrowthPage() {
         </div>
         <div className="technology-cta">
           <div><p className="eyebrow">Growth and technology</p><h2>Need an integrated <em>delivery partner?</em></h2></div>
-          <Link className="button" href="/contact">Discuss a Project <i aria-hidden="true">-&gt;</i></Link>
+          <Link className="button" href="/contact">Discuss a project <i aria-hidden="true">-&gt;</i></Link>
         </div>
       </section>
     </InnerPage>

@@ -8,23 +8,34 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ferrax.in";
 
 export const metadata: Metadata = {
   title: {
-    default: "Digital Growth, Technology & Automation",
+    default: "AI Data Services | Image & Video Annotation",
     template: "%s | FERRAX",
   },
   description:
-    "FERRAX delivers AI data annotation, quality assurance, technology partnerships, digital growth and business automation.",
+    "FERRAX provides image annotation services, video annotation services, bounding-box labelling and data annotation quality control for AI teams and data providers.",
   metadataBase: new URL(siteUrl),
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "FERRAX",
-    description: "AI data annotation, quality assurance, technology and digital growth.",
+    title: "FERRAX AI Data Services",
+    description: "Image annotation, video annotation, bounding-box labelling and data annotation quality control.",
     url: siteUrl,
     siteName: "FERRAX",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "FERRAX",
-    description: "AI data annotation, quality assurance, technology and digital growth.",
+    title: "FERRAX AI Data Services",
+    description: "Image annotation, video annotation, bounding-box labelling and data annotation quality control.",
   },
   icons: {
     icon: [{ url: "/favicon.ico", type: "image/x-icon", sizes: "any" }],
@@ -40,8 +51,22 @@ const organizationSchema = {
   "@type": "Organization",
   name: "FERRAX",
   url: siteUrl,
-  description: "AI data annotation, quality assurance, technology and digital growth services.",
+  description: "Image annotation, video annotation, bounding-box labelling and data annotation quality control, with separate event distribution operations.",
   areaServed: ["United States", "United Kingdom", "United Arab Emirates", "Europe", "India"],
+  email: "parthikrishna@ferrax.in",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: "parthikrishna@ferrax.in",
+    areaServed: ["United States", "United Kingdom", "United Arab Emirates", "Europe", "India"],
+  },
+};
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "FERRAX",
+  url: siteUrl,
+  inLanguage: "en",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -49,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" data-scroll-behavior="smooth">
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
         <AnalyticsProvider />
         <CookieConsent />
         <SiteNav />

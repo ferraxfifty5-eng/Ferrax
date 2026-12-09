@@ -1,97 +1,214 @@
-import { SiteFooter } from "@/components/inner-page";
-import { TrackedLink } from "@/components/tracked-link";
-import { featuredClients } from "@/lib/content";
-
 import type { Metadata } from "next";
+import Link from "next/link";
+import { SiteFooter } from "@/components/inner-page";
 
 export const metadata: Metadata = {
-  title: "Human-Verified Data and Quality-Driven AI Delivery | FERRAX",
-  description: "Image annotation, video annotation and quality assurance teams supporting AI companies, machine learning teams and data providers with reliable data operations.",
+  title: "AI Data Services | Image & Video Annotation",
+  description: "FERRAX provides image annotation services, video annotation services, bounding-box labelling and data annotation quality control for AI teams and data providers.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Human-Verified Data. Quality-Driven AI Delivery. | FERRAX",
-    description: "Image annotation, video annotation and quality assurance teams supporting AI companies, machine learning teams and data providers.",
+    title: "AI Data Services | Image & Video Annotation | FERRAX",
+    description: "Image annotation, video annotation, bounding-box labelling and quality-focused data operations for AI teams.",
     url: "/",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Human-Verified Data. Quality-Driven AI Delivery. | FERRAX",
-    description: "Image annotation, video annotation and quality assurance teams supporting AI companies, machine learning teams and data providers.",
+    title: "AI Data Services | Image & Video Annotation | FERRAX",
+    description: "Image annotation, video annotation, bounding-box labelling and quality-focused data operations for AI teams.",
   },
 };
 
-const services = [
-  ["01", "AI Data Annotation", "Human-reviewed image and video annotation for AI and machine-learning teams.", "/ai-data-services"],
-  ["02", "Image and Video Annotation", "Visual data labelling scoped to your guidelines and sample data.", "/ai-data-services#image-annotation"],
-  ["03", "Quality Assurance", "Guideline compliance, error identification and consistency review.", "/ai-data-services#quality-assurance"],
-  ["04", "AI Training Data", "Structured preparation and managed annotation workflows.", "/ai-data-services#training-data"],
-  ["05", "Technology Partnerships", "Software, SaaS, API integration and business automation.", "/technology"],
-  ["06", "Digital Growth and Automation", "Digital marketing, SEO, websites, CRM and workflow automation.", "/digital-growth"],
+const annotationServices = [
+  {
+    id: "image-annotation",
+    number: "01",
+    title: "Image Annotation",
+    summary: "Structured image labelling and bounding-box annotation to support AI and computer vision datasets.",
+    detail: "Image labelling is carried out against supplied project instructions, with task scope and quality expectations agreed before work begins.",
+  },
+  {
+    id: "video-annotation",
+    number: "02",
+    title: "Video Annotation",
+    summary: "Frame-based video labelling and annotation support for structured visual datasets.",
+    detail: "Frame-level annotation workflows are scoped to your data, guidelines and requested outputs.",
+  },
+  {
+    id: "bounding-box-annotation",
+    number: "03",
+    title: "Bounding-Box Annotation",
+    summary: "Object localisation and bounding-box labelling according to supplied project instructions.",
+    detail: "Bounding boxes are prepared to the definitions and review criteria agreed for each project.",
+  },
+  {
+    id: "annotation-qc",
+    number: "04",
+    title: "Annotation Quality Control",
+    summary: "Review and quality checks to identify inconsistencies and improve annotation reliability.",
+    detail: "A dedicated QC professional reviews completed work against the project guidelines and agreed checks.",
+  },
 ];
+
 const secondaryServices = [
-  ["Digital marketing", "/services/digital-marketing"],
-  ["Performance marketing", "/services/performance-marketing"],
-  ["SEO and organic growth", "/services/seo"],
-  ["Web and e-commerce", "/services/web-development"],
-  ["CRM and automation", "/services/crm-automation"],
-];
-const journey = ["Traffic", "Content", "Advertising", "Website", "Lead capture", "CRM", "Automation", "Sales", "Retention", "Analytics"];
-const process = ["Understand your market, customer and commercial context.", "Find the gaps between attention and action.", "Turn insight into a practical growth roadmap.", "Create the assets, infrastructure and flows.", "Activate the channels that fit the plan.", "Learn from the signal and improve what matters.", "Scale the parts of the system that create measurable value."];
-const industries = [
-  ["Real estate", "Property marketing systems and qualified enquiry flows."],
-  ["Manufacturing", "B2B acquisition built around technical products and RFQs."],
-  ["Healthcare", "Local visibility and clearer patient acquisition journeys."],
-  ["Education", "Admission funnels designed for useful, qualified enquiries."],
-  ["Retail", "E-commerce, local acquisition and customer retention systems."],
-  ["Hospitality", "Direct booking, local discovery and digital acquisition."],
-];
-const faqs = [
-  { q: "How does an AI data project start?", a: "Share your task requirements, sample data and guidelines. We will discuss feasibility, pilot scope, pricing and timeline before work begins." },
-  { q: "Is the pilot free?", a: "No. FERRAX scopes paid pilots with agreed deliverables, pricing and timing before annotation starts." },
-  { q: "What is the current delivery team?", a: "The current structure is three annotation contributors and one quality-control member. Capacity and fit are confirmed against each project." },
-  { q: "Can a pilot lead to ongoing delivery?", a: "Potentially. After reviewing the pilot results, both sides can discuss ongoing scope, quality expectations and available capacity." },
-];
-const systemPillars = [
-  { title: "Acquisition systems", copy: "Intent-driven acquisition built for qualified demand, not vanity traffic." },
-  { title: "Creative direction", copy: "Narratives and offers designed to feel premium, coherent and impossible to ignore." },
-  { title: "Conversion infrastructure", copy: "Pages, follow-up logic and automation that move leads into predictable revenue motion." },
+  {
+    number: "10",
+    title: "Digital Growth",
+    description: "Digital growth services remain available as a secondary FERRAX capability.",
+    href: "/digital-growth",
+  },
+  {
+    number: "11",
+    title: "Technology",
+    description: "Technology partnerships and software support, scoped to the needs of each engagement.",
+    href: "/technology",
+  },
+  {
+    number: "12",
+    title: "Automation",
+    description: "CRM and workflow automation support for business operations.",
+    href: "/services/crm-automation",
+  },
 ];
 
 export default function Home() {
-  return <main className="motion-page home-page">
-    <section className="hero shell home-hero" id="top">
-      <div className="hero-copy">
-        <p className="eyebrow"><span className="pulse" /> Digital growth / Technology / Automation</p>
-        <h1>Human-Verified Data.<br /><em>Quality-Driven AI Delivery.</em></h1>
-        <p className="lede">Image annotation, video annotation and quality assurance teams supporting AI companies, machine learning teams and data providers with reliable data operations.</p>
-        <div className="hero-actions">
-          <TrackedLink className="button" href="/ai-data-services#pilot-form" location="hero_primary" page="home">Request a Paid Pilot <i>-&gt;</i></TrackedLink>
-          <TrackedLink className="text-link" href="/ai-data-services" location="hero_secondary" page="home">Explore AI Data Services <i>-&gt;</i></TrackedLink>
+  return (
+    <main className="motion-page home-page">
+      <section className="hero shell home-hero" id="top">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="pulse" /> FERRAX / AI Data Services</p>
+          <h1>AI Data Services Built for <em>Reliable Data Operations</em></h1>
+          <p className="lede">FERRAX supports AI companies, data providers and technology teams with image annotation, video annotation, bounding-box labelling and quality-focused annotation operations.</p>
+          <div className="hero-actions">
+            <Link className="button" href="/services/ai-data-services#pilot-form">Discuss an AI Data Project <i aria-hidden="true">-&gt;</i></Link>
+            <Link className="text-link" href="/services/ai-data-services">Explore our AI data services <i aria-hidden="true">-&gt;</i></Link>
+          </div>
+          <div className="hero-trust-row" aria-label="AI annotation delivery summary">
+            <div><strong>3</strong><span>Annotation workers</span></div>
+            <div><strong>1</strong><span>Dedicated QC professional</span></div>
+            <div><strong>Pilot</strong><span>Scoped before delivery</span></div>
+          </div>
         </div>
-      </div>
 
-      <div className="hero-visual data-hero-visual" aria-label="FERRAX AI data annotation and quality assurance workflow">
-        <div className="visual-noise" /><div className="visual-grid" aria-hidden="true" /><div className="visual-scan" /><div className="visual-sweep" aria-hidden="true" />
-        <div className="visual-header"><span>FERRAX / DATA OPERATIONS</span><span>PILOT-FIRST</span></div>
-        <div className="data-visual-orbit" aria-hidden="true"><span /><span /><span /></div>
-        <div className="data-visual-core"><small>HUMAN</small><strong>VERIFIED</strong><span>Guideline-led delivery</span></div>
-        <div className="data-node data-node-top">ANNOTATE <b>01</b></div>
-        <div className="data-node data-node-right">REVIEW <b>02</b></div>
-        <div className="data-node data-node-bottom">DELIVER <b>03</b></div>
-        <div className="data-node data-node-left">GUIDELINES <b>00</b></div>
-        <div className="visual-footer"><span>Quality process</span><strong>Scoped to your project</strong></div>
-      </div>
-    </section>
-    <section className="signal-band"><div className="shell signal-inner"><span>Pilot-first delivery.</span><strong>Quality-led data operations.</strong><span>FERRAX / AI DATA</span></div></section>
-    <section className="marquee-shell"><div className="marquee-track">{["Image annotation", "Video annotation", "Quality assurance", "Training data", "Guideline-led QC", "Managed workflows"].concat(["Image annotation", "Video annotation", "Quality assurance", "Training data", "Guideline-led QC", "Managed workflows"]).map((item, index) => <span key={`${item}-${index}`}>{item}</span>)}</div></section>
-    <section className="section shell" id="system"><div className="section-heading"><p className="eyebrow">01 / The connected advantage</p><h2>One partner for your <em>digital ecosystem.</em></h2><p>Your website should not operate separately from your marketing. Your leads should not disappear after submitting a form. We connect the journey from first impression to repeat business.</p></div><div className="pillars-grid">{systemPillars.map((pillar, index) => <article className="pillar-card" key={pillar.title}><span>0{index + 1}</span><h3>{pillar.title}</h3><p>{pillar.copy}</p></article>)}</div><div className="journey">{journey.map((item, index) => <div className="journey-step" key={item}><span>{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong>{index < journey.length - 1 && <b>-&gt;</b>}</div>)}</div></section>
-    <section className="section section-dark home-capabilities" id="services"><div className="shell"><div className="section-heading split"><div><p className="eyebrow">02 / AI data services</p><h2>Reliable data operations for <em>AI delivery.</em></h2></div><p>Start with a defined pilot. Align on guidelines, scope and quality review before discussing ongoing delivery.</p></div><div className="service-grid">{services.map(([number, title, copy, href], index) => <article className={`service-card${index === 0 ? " service-card-featured" : ""}`} key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p><a href={href}>Explore <i>-&gt;</i></a></article>)}</div><div className="secondary-capabilities"><p className="eyebrow">Other FERRAX capabilities</p><div>{secondaryServices.map(([title, href]) => <a href={href} key={title}>{title}<i>-&gt;</i></a>)}</div></div></div></section>
-    <section className="section shell" id="process"><div className="section-heading"><p className="eyebrow">03 / How we work</p><h2>Clear thinking. <em>Useful momentum.</em></h2></div><div className="process-grid">{["Discover", "Diagnose", "Strategize", "Build", "Launch", "Optimize", "Scale"].map((step, index) => <div className="process-step" key={step}><span>{String(index + 1).padStart(2, "0")}</span><h3>{step}</h3><p>{process[index]}</p></div>)}</div></section>
-    <section className="section section-dark" id="industries"><div className="shell"><div className="section-heading split"><div><p className="eyebrow">04 / Industry context</p><h2>Built around how <em>businesses buy.</em></h2></div><p>Useful growth systems respect the decision cycle, language and constraints of each market.</p></div><div className="service-grid industry-home-grid">{industries.map(([name, copy], index) => <article className="service-card" key={name}><span>{String(index + 1).padStart(2, "0")}</span><h3>{name}</h3><p>{copy}</p><a href={`/industries/${name.toLowerCase().replaceAll(" ", "-")}`}>Explore <i>-&gt;</i></a></article>)}</div></div></section>
-    <section className="section proof-section"><div className="shell proof-grid"><div><p className="eyebrow">05 / Selected work</p><h2>Built with <em>real businesses.</em></h2><p>Meet a featured client. Detailed case studies and verified outcomes are shared only when approved.</p></div><div className="proof-preview">{featuredClients.map((client) => <article className="proof-card" key={client.name}><span>FEATURED CLIENT / {client.industry.toUpperCase()}</span><h3>{client.name}</h3><p>{client.description}</p><a href={client.website} target="_blank" rel="noopener noreferrer">Visit website <i>-&gt;</i></a></article>)}</div></div></section>
-    <section className="section shell faq-section"><div className="section-heading"><p className="eyebrow">05 / FAQs</p><h2>Questions before starting an annotation project.</h2></div><div className="faq-grid">{faqs.map((item) => <article className="faq-item" key={item.q}><h3>{item.q}</h3><p>{item.a}</p></article>)}</div></section>
-    <section className="cta shell" id="contact"><div><p className="eyebrow">Start with clarity</p><h2>Ready to scope your <em>data project?</em></h2><p>Share your task guidelines, sample data and expected volume. We will discuss a practical paid-pilot scope.</p></div><div className="cta-actions"><TrackedLink className="button" href="/ai-data-services#pilot-form" location="footer_pilot" page="home">Request a Paid Pilot <i>-&gt;</i></TrackedLink><TrackedLink className="text-link" href="/contact" location="business_enquiry" page="home">Contact FERRAX <i>-&gt;</i></TrackedLink></div></section>
-    <SiteFooter />
-  </main>;
+        <div className="hero-visual data-hero-visual" role="img" aria-label="FERRAX image and video annotation workflow with quality review">
+          <div className="visual-noise" /><div className="visual-grid" aria-hidden="true" /><div className="visual-scan" /><div className="visual-sweep" aria-hidden="true" />
+          <div className="visual-header"><span>FERRAX / DATA OPERATIONS</span><span>PILOT-FIRST</span></div>
+          <div className="data-visual-orbit" aria-hidden="true"><span /><span /><span /></div>
+          <div className="data-visual-core"><small>ANNOTATION</small><strong>QUALITY</strong><span>Guideline-led delivery</span></div>
+          <div className="data-node data-node-top">IMAGE <b>01</b></div>
+          <div className="data-node data-node-right">VIDEO <b>02</b></div>
+          <div className="data-node data-node-bottom">QC REVIEW <b>03</b></div>
+          <div className="data-node data-node-left">GUIDELINES <b>00</b></div>
+          <div className="visual-footer"><span>Current team</span><strong>3 annotation / 1 QC</strong></div>
+        </div>
+      </section>
+
+      <section className="section home-overview" id="ai-data-services" aria-labelledby="home-ai-title">
+        <div className="shell">
+          <div className="section-heading">
+            <p className="eyebrow">02 / Primary business</p>
+            <h2 id="home-ai-title">AI Data Services</h2>
+            <p>Image and video annotation operations supported by a dedicated three-person annotation team and one QC professional. Project scope and available capacity are confirmed before work begins.</p>
+          </div>
+          <div className="home-annotation-grid">
+            {annotationServices.map((service) => (
+              <article className="home-annotation-card" key={service.id}>
+                <span>{service.number} / SERVICE</span>
+                <h3>{service.title}</h3>
+                <p>{service.summary}</p>
+                <Link href={`/services/ai-data-services#${service.id}`}>Service details <i aria-hidden="true">-&gt;</i></Link>
+              </article>
+            ))}
+          </div>
+          <Link className="text-link home-overview-link" href="/services/ai-data-services">Explore all AI Data Services <i aria-hidden="true">-&gt;</i></Link>
+        </div>
+      </section>
+
+      {annotationServices.map((service, index) => (
+        <section className={`home-service-detail${index % 2 === 1 ? " home-service-detail-alt" : ""}`} id={`home-${service.id}`} key={`detail-${service.id}`}>
+          <div className="shell home-service-detail-inner">
+            <span className="home-service-number">{service.number} / AI DATA SERVICES</span>
+            <div>
+              <h2>{service.title}</h2>
+              <p>{service.detail}</p>
+              <Link href={`/services/ai-data-services#${service.id}`}>Explore {service.title.toLowerCase()} <i aria-hidden="true">-&gt;</i></Link>
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <section className="section home-why" id="why-ferrax">
+        <div className="shell">
+          <div className="section-heading">
+            <p className="eyebrow">07 / Why FERRAX</p>
+            <h2>Focused delivery, <em>clear expectations.</em></h2>
+            <p>We keep scope, workflow and available team capacity visible from the first project conversation.</p>
+          </div>
+          <div className="home-why-grid">
+            {[
+              ["Dedicated annotation delivery team", "Three annotation workers are currently assigned to annotation delivery."],
+              ["Dedicated QC support", "One QC professional supports review against agreed project guidelines."],
+              ["Structured annotation workflow", "Task instructions, sample data, scope and review criteria are discussed before delivery."],
+              ["Accuracy and consistency focus", "Quality checks are shaped around the supplied guidelines; outcomes are not assumed in advance."],
+              ["Paid pilot discussions", "A paid pilot can be scoped before considering a longer-term engagement."],
+            ].map(([title, copy], index) => (
+              <article className="home-why-card" key={title}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section home-pilot" id="paid-pilot">
+        <div className="shell home-pilot-inner">
+          <div>
+            <p className="eyebrow">08 / A practical first step</p>
+            <h2>Start with a <em>paid pilot.</em></h2>
+            <p>Share your data type, task guidelines, expected volume and quality requirements. We’ll discuss scope, timing and commercial terms before starting.</p>
+          </div>
+          <Link className="button" href="/services/ai-data-services#pilot-form">Discuss a Paid AI Data Pilot <i aria-hidden="true">-&gt;</i></Link>
+        </div>
+      </section>
+
+      <section className="section home-event" id="event-operations">
+        <div className="shell home-event-inner">
+          <div>
+            <p className="eyebrow">09 / Secondary service</p>
+            <h2>Event Promotion &amp; Distribution Operations</h2>
+            <p>Operational support for event research, listing submissions, verification and calendar updates—delivered by a separate dedicated five-member event operations team.</p>
+          </div>
+          <Link className="button" href="/services/event-promotion-distribution">Explore Event Operations <i aria-hidden="true">-&gt;</i></Link>
+        </div>
+      </section>
+
+      {secondaryServices.map((service) => (
+        <section className="home-secondary-service" id={service.title.toLowerCase().replaceAll(" ", "-")} key={service.title}>
+          <div className="shell home-secondary-inner">
+            <span>{service.number} / SECONDARY CAPABILITY</span>
+            <div><h2>{service.title}</h2><p>{service.description}</p></div>
+            <Link href={service.href}>Explore {service.title} <i aria-hidden="true">-&gt;</i></Link>
+          </div>
+        </section>
+      ))}
+
+      <section className="section home-contact" id="contact">
+        <div className="shell home-contact-inner">
+          <div>
+            <p className="eyebrow">13 / Contact</p>
+            <h2>Discuss your <em>project requirements.</em></h2>
+            <p>Tell us about the work you need support with. AI data projects and event operations are handled through separate service enquiries.</p>
+          </div>
+          <div className="home-contact-actions">
+            <Link className="button" href="/contact">Contact FERRAX <i aria-hidden="true">-&gt;</i></Link>
+            <a className="text-link" href="mailto:parthikrishna@ferrax.in">parthikrishna@ferrax.in</a>
+          </div>
+        </div>
+      </section>
+
+      <SiteFooter />
+    </main>
+  );
 }

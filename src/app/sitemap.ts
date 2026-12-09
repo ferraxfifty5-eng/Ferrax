@@ -5,7 +5,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ferrax.in";
   const paths = [
     "",
-    "/ai-data-services",
+    "/services/ai-data-services",
+    "/services/event-promotion-distribution",
     "/technology",
     "/digital-growth",
     "/services",
@@ -40,5 +41,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/cookie-policy",
     "/intellectual-property",
   ];
-  return paths.map((path) => ({ url: `${siteUrl}${path}`, lastModified: new Date(), changeFrequency: "monthly", priority: path === "" ? 1 : 0.7 }));
+  return paths.map((path) => ({
+    url: `${siteUrl}${path}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: path === "" ? 1 : path === "/services/ai-data-services" ? 0.95 : path === "/services/event-promotion-distribution" ? 0.85 : 0.7,
+  }));
 }
