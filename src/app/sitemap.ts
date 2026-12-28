@@ -6,6 +6,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "",
     "/services/ai-data-services",
+    "/medical-transcription",
+    "/us-property-title-search",
     "/services/event-promotion-distribution",
     "/technology",
     "/digital-growth",

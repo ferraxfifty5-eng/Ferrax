@@ -60,6 +60,13 @@ const services = [
     intro: "Review and quality checks to identify inconsistencies and improve annotation reliability.",
     items: ["Annotation review", "Guideline checks", "Consistency checks"],
   },
+  {
+    id: "image-video-data-labelling",
+    number: "05",
+    title: "Image & Video Data Labelling",
+    intro: "Structured visual data labelling across image and video tasks according to supplied specifications.",
+    items: ["Image labelling", "Video labelling", "Guideline-based data preparation"],
+  },
 ];
 
 const pilotSteps = [

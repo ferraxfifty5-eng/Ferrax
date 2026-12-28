@@ -11,10 +11,11 @@ export const metadata: Metadata = {
 
 const primaryServiceLinks = [
   ["01", "AI Data Services", "Image annotation, video annotation, bounding-box labelling and annotation QC.", "/services/ai-data-services"],
-  ["02", "Event Promotion & Distribution Operations", "Event research, listing submissions, verification and calendar operations.", "/services/event-promotion-distribution"],
-  ["03", "Digital Growth", "Digital growth services for businesses.", "/digital-growth"],
-  ["04", "Technology", "Technology partnerships and software support.", "/technology"],
-  ["05", "Automation", "CRM and workflow automation support.", "/services/crm-automation"],
+  ["02", "Medical Transcription", "General medical documentation and independent quality review.", "/medical-transcription"],
+  ["03", "US Property Title Search", "Property record research, documentation and quality-focused review.", "/us-property-title-search"],
+  ["04", "Event Promotion & Distribution Operations", "Event research, listing submissions, verification and calendar operations.", "/services/event-promotion-distribution"],
+  ["05", "Digital Growth", "Digital growth services for businesses.", "/digital-growth"],
+  ["06", "Technology & Automation", "Technology partnerships and CRM or workflow automation support.", "/technology"],
 ];
 
 export default function ServicesPage() {

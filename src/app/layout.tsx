@@ -8,11 +8,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ferrax.in";
 
 export const metadata: Metadata = {
   title: {
-    default: "AI Data Services | Image & Video Annotation",
+    default: "FERRAX | AI Data Services & Business Operations Partner",
     template: "%s | FERRAX",
   },
   description:
-    "FERRAX provides image annotation services, video annotation services, bounding-box labelling and data annotation quality control for AI teams and data providers.",
+    "FERRAX provides image annotation, video annotation, bounding-box annotation and quality-controlled data services, alongside specialized outsourcing operations.",
   metadataBase: new URL(siteUrl),
   robots: {
     index: true,
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "FERRAX AI Data Services",
-    description: "Image annotation, video annotation, bounding-box labelling and data annotation quality control.",
+    title: "FERRAX | AI Data Services & Business Operations Partner",
+    description: "FERRAX provides image annotation, video annotation, bounding-box annotation and quality-controlled data services.",
     url: siteUrl,
     siteName: "FERRAX",
     type: "website",

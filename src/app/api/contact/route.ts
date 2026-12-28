@@ -3,7 +3,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 
-const contactRequiredFields = ["name", "company", "email", "phone", "website", "industry", "service", "engagementType", "budget", "description"];
+const contactRequiredFields = ["name", "company", "email"];
 const auditRequiredFields = ["name", "company", "email", "phone", "website", "industry", "location", "budget", "objective", "channels", "challenge"];
 const aiDataRequiredFields = ["name", "company", "email", "country", "projectType", "datasetType", "engagementType", "dataVolume", "expectedStartDate", "budget", "description"];
 const aiDataProjectTypes = new Set([
@@ -17,6 +17,8 @@ const allowedSampleTypes = new Set(["image/jpeg", "image/png", "image/webp", "vi
 const aiDataDatasetTypes = new Set(["Image", "Video", "Image and video"]);
 const contactServices = new Set([
   "AI Data Services",
+  "Medical Transcription",
+  "US Property Title Search",
   "Event Promotion & Distribution Operations",
   "Digital Growth",
   "Technology",
@@ -26,6 +28,8 @@ const contactServices = new Set([
 const contactEngagementTypes = new Set([
   "Paid pilot",
   "Ongoing project discussion",
+  "Transcription project discussion",
+  "Title search project discussion",
   "Paid pilot projects",
   "Per-approved-listing engagement",
   "Monthly operational support",
@@ -33,7 +37,7 @@ const contactEngagementTypes = new Set([
   "Initial discussion",
 ]);
 const maxSampleBytes = 5 * 1024 * 1024;
-const maxLengths: Record<string, number> = { name: 100, company: 120, email: 160, website: 200, industry: 100, location: 100, budget: 100, objective: 1000, channels: 1000, challenge: 1000, phone: 40, service: 120, engagementType: 100, description: 3000, country: 100, projectType: 80, datasetType: 80, dataVolume: 120, expectedStartDate: 40 };
+const maxLengths: Record<string, number> = { name: 100, company: 120, email: 160, website: 200, industry: 100, location: 100, budget: 100, objective: 1000, channels: 1000, challenge: 1000, phone: 40, service: 120, engagementType: 100, description: 3000, country: 100, projectType: 120, datasetType: 80, dataVolume: 120, expectedStartDate: 40, monthlyAudioVolume: 120, turnaroundTime: 120, titleResearchService: 120, monthlySearchVolume: 120 };
 const rateLimitWindowMs = 60_000;
 const configuredRateLimit = Number(process.env.CONTACT_RATE_LIMIT ?? 5);
 const rateLimitMaxRequests = Number.isFinite(configuredRateLimit) && configuredRateLimit > 0 ? Math.floor(configuredRateLimit) : 5;
@@ -271,6 +275,21 @@ export async function POST(request: Request) {
         missing.push("challenge", "location", "channels");
       }
     }
+    if (formType === "contact") {
+      if (body.service === "Medical Transcription") {
+        for (const field of ["country", "projectType", "monthlyAudioVolume", "turnaroundTime", "description"]) {
+          if (!isNonEmptyString(body[field])) missing.push(field);
+        }
+      } else if (body.service === "US Property Title Search") {
+        for (const field of ["country", "titleResearchService", "monthlySearchVolume", "turnaroundTime", "description"]) {
+          if (!isNonEmptyString(body[field])) missing.push(field);
+        }
+      } else {
+        for (const field of ["phone", "website", "industry", "service", "engagementType", "budget", "description"]) {
+          if (!isNonEmptyString(body[field])) missing.push(field);
+        }
+      }
+    }
 
     if (missing.length) {
       return NextResponse.json({ error: `Missing fields: ${[...new Set(missing)].join(", ")}` }, { status: 400 });
@@ -286,7 +305,7 @@ export async function POST(request: Request) {
     }
 
     const website = String(body.website ?? "").trim();
-    if (formType !== "ai-data-project" && (!website || !/^https?:\/\//i.test(website))) {
+    if (formType === "contact" && !["Medical Transcription", "US Property Title Search"].includes(String(body.service)) && (!website || !/^https?:\/\//i.test(website))) {
       return NextResponse.json({ error: "A valid website URL is required." }, { status: 400 });
     }
     if (formType === "ai-data-project" && !aiDataProjectTypes.has(String(body.projectType))) {
@@ -342,6 +361,10 @@ export async function POST(request: Request) {
       challenge: textField("challenge"),
       location: textField("location"),
       channels: textField("channels"),
+      monthlyAudioVolume: textField("monthlyAudioVolume"),
+      turnaroundTime: textField("turnaroundTime"),
+      titleResearchService: textField("titleResearchService"),
+      monthlySearchVolume: textField("monthlySearchVolume"),
       sampleFileName: sampleFile?.name ?? "",
       source: "website-contact-form",
       ipAddress: address,

@@ -5,6 +5,8 @@ import type { FormEvent } from "react";
 
 const serviceCategories = [
   "AI Data Services",
+  "Medical Transcription",
+  "US Property Title Search",
   "Event Promotion & Distribution Operations",
   "Digital Growth",
   "Technology",
@@ -21,6 +23,8 @@ type FormProps = {
 function getEngagementType(service: string) {
   if (service === "Event Promotion & Distribution Operations") return "Paid pilot projects";
   if (service === "AI Data Services") return "Paid pilot";
+  if (service === "Medical Transcription") return "Transcription project discussion";
+  if (service === "US Property Title Search") return "Title search project discussion";
   return "Initial discussion";
 }
 
@@ -54,28 +58,33 @@ export function Form({ title = "Growth audit request", audit = false, initialSer
       engagementType: String(payload.engagementType ?? "").trim(),
       description: String(payload.description ?? "").trim(),
       consent: String(payload.consent ?? ""),
+      country: String(payload.country ?? "").trim(),
+      monthlyAudioVolume: String(payload.monthlyAudioVolume ?? "").trim(),
+      turnaroundTime: String(payload.turnaroundTime ?? "").trim(),
+      titleResearchService: String(payload.titleResearchService ?? "").trim(),
+      monthlySearchVolume: String(payload.monthlySearchVolume ?? "").trim(),
+      projectType: String(payload.projectType ?? "").trim(),
     };
 
-    const requiredFields = [
-      values.name,
-      values.company,
-      values.email,
-      values.phone,
-      values.website,
-      values.industry,
-      values.consent,
-    ];
+    const requiredFields = [values.name, values.company, values.email, values.consent];
 
     if (audit) {
       requiredFields.push(
+        values.phone,
+        values.website,
+        values.industry,
         values.location,
         values.budget,
         values.objective,
         values.channels,
         values.challenge,
       );
+    } else if (values.service === "Medical Transcription") {
+      requiredFields.push(values.country, values.projectType, values.monthlyAudioVolume, values.turnaroundTime, values.description);
+    } else if (values.service === "US Property Title Search") {
+      requiredFields.push(values.country, values.titleResearchService, values.monthlySearchVolume, values.turnaroundTime, values.description);
     } else {
-      requiredFields.push(values.service, values.engagementType, values.budget, values.description);
+      requiredFields.push(values.phone, values.website, values.industry, values.service, values.engagementType, values.budget, values.description);
     }
 
     if (requiredFields.some((field) => field.length === 0)) {
@@ -90,7 +99,7 @@ export function Form({ title = "Growth audit request", audit = false, initialSer
       return;
     }
 
-    if (!/^https?:\/\//i.test(values.website)) {
+    if (!["Medical Transcription", "US Property Title Search"].includes(values.service) && !/^https?:\/\//i.test(values.website)) {
       setStatus("error");
       setErrorMessage("Please enter a valid website URL including http:// or https://");
       return;
@@ -147,10 +156,12 @@ export function Form({ title = "Growth audit request", audit = false, initialSer
           <input required maxLength={120} name="company" autoComplete="organization" />
         </label>
 
-        <label>
-          Website
-          <input required type="url" maxLength={200} name="website" autoComplete="url" />
-        </label>
+        {(!serviceCategory || !["Medical Transcription", "US Property Title Search"].includes(serviceCategory)) && (
+          <label>
+            Website
+            <input required={audit || !["Medical Transcription", "US Property Title Search"].includes(serviceCategory)} type="url" maxLength={200} name="website" autoComplete="url" />
+          </label>
+        )}
 
         {audit ? (
           <>
@@ -185,14 +196,18 @@ export function Form({ title = "Growth audit request", audit = false, initialSer
           </>
         ) : (
           <>
-            <label>
-              Industry
-              <input required maxLength={100} name="industry" />
-            </label>
-            <label>
-              Phone
-              <input required maxLength={40} name="phone" autoComplete="tel" />
-            </label>
+            {!["Medical Transcription", "US Property Title Search"].includes(serviceCategory) && (
+              <>
+                <label>
+                  Industry
+                  <input required maxLength={100} name="industry" />
+                </label>
+                <label>
+                  Phone
+                  <input required maxLength={40} name="phone" autoComplete="tel" />
+                </label>
+              </>
+            )}
             <label>
               Enquiry category
               <select
@@ -223,15 +238,75 @@ export function Form({ title = "Growth audit request", audit = false, initialSer
                     <option>Paid pilot</option>
                     <option>Ongoing project discussion</option>
                   </>
+                ) : serviceCategory === "Medical Transcription" ? (
+                  <option>Transcription project discussion</option>
+                ) : serviceCategory === "US Property Title Search" ? (
+                  <option>Title search project discussion</option>
                 ) : (
                   <option>Initial discussion</option>
                 )}
               </select>
             </label>
-            <label>
-              Budget
-              <input required maxLength={100} name="budget" />
-            </label>
+            {["Medical Transcription", "US Property Title Search"].includes(serviceCategory) && (
+              <>
+                <label>
+                  Country
+                  <input required maxLength={100} name="country" autoComplete="country-name" />
+                </label>
+              </>
+            )}
+            {serviceCategory === "Medical Transcription" && (
+              <>
+                <label>
+                  Project type
+                  <select required defaultValue="" name="projectType">
+                    <option disabled value="">Select a project type</option>
+                    <option>English Medical Audio Transcription</option>
+                    <option>General Medical Transcription</option>
+                    <option>Clinical Notes Transcription</option>
+                    <option>Medical Report Transcription</option>
+                    <option>Independent Quality Review</option>
+                  </select>
+                </label>
+                <label>
+                  Expected monthly audio volume
+                  <input required maxLength={120} name="monthlyAudioVolume" placeholder="For example, hours or files per month" />
+                </label>
+                <label>
+                  Required turnaround time
+                  <input required maxLength={120} name="turnaroundTime" />
+                </label>
+              </>
+            )}
+            {serviceCategory === "US Property Title Search" && (
+              <>
+                <label>
+                  Required property research service
+                  <select required defaultValue="" name="titleResearchService">
+                    <option disabled value="">Select a title research service</option>
+                    <option>Property ownership record research</option>
+                    <option>Historical property record review</option>
+                    <option>Title search documentation</option>
+                    <option>Property data processing</option>
+                    <option>Quality control</option>
+                  </select>
+                </label>
+                <label>
+                  Expected monthly search volume
+                  <input required maxLength={120} name="monthlySearchVolume" />
+                </label>
+                <label>
+                  Required turnaround time
+                  <input required maxLength={120} name="turnaroundTime" />
+                </label>
+              </>
+            )}
+            {!["Medical Transcription", "US Property Title Search"].includes(serviceCategory) && (
+              <label>
+                Budget
+                <input required maxLength={100} name="budget" />
+              </label>
+            )}
             <label>
               Project description
               <textarea required maxLength={1500} name="description" rows={5} />

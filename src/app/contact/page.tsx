@@ -19,6 +19,8 @@ export const metadata: Metadata = {
 
 const serviceCategories = [
   "AI Data Services",
+  "Medical Transcription",
+  "US Property Title Search",
   "Event Promotion & Distribution Operations",
   "Digital Growth",
   "Technology",
@@ -44,6 +46,8 @@ export default async function ContactPage({
       <section className="shell contact-project-link">
         <p>Planning an AI data project?</p>
         <Link className="text-link" href="/services/ai-data-services#pilot-form">Discuss an AI Data Project <i aria-hidden="true">-&gt;</i></Link>
+        <Link className="text-link" href="/medical-transcription">Medical Transcription <i aria-hidden="true">-&gt;</i></Link>
+        <Link className="text-link" href="/us-property-title-search">US Property Title Search <i aria-hidden="true">-&gt;</i></Link>
         <Link className="text-link" href="/services/event-promotion-distribution">Event Promotion &amp; Distribution Operations <i aria-hidden="true">-&gt;</i></Link>
         <a className="text-link" href={whatsappUrl} rel="noopener noreferrer" target="_blank">WhatsApp FERRAX: +91 73585 60943 <i aria-hidden="true">-&gt;</i></a>
       </section>

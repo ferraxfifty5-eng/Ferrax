@@ -4,19 +4,19 @@ import { SiteFooter } from "@/components/inner-page";
 import { HeroVideo } from "@/components/hero-video";
 
 export const metadata: Metadata = {
-  title: "AI Data Services | Image & Video Annotation",
-  description: "FERRAX provides image annotation services, video annotation services, bounding-box labelling and data annotation quality control for AI teams and data providers.",
+  title: "FERRAX | AI Data Services & Business Operations Partner",
+  description: "FERRAX provides image annotation, video annotation, bounding-box annotation and quality-controlled data services, alongside specialized outsourcing operations.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "AI Data Services | Image & Video Annotation | FERRAX",
-    description: "Image annotation, video annotation, bounding-box labelling and quality-focused data operations for AI teams.",
+    title: "FERRAX | AI Data Services & Business Operations Partner",
+    description: "FERRAX provides image annotation, video annotation, bounding-box annotation and quality-controlled data services.",
     url: "/",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "AI Data Services | Image & Video Annotation | FERRAX",
-    description: "Image annotation, video annotation, bounding-box labelling and quality-focused data operations for AI teams.",
+    title: "FERRAX | AI Data Services & Business Operations Partner",
+    description: "FERRAX provides image annotation, video annotation, bounding-box annotation and quality-controlled data services.",
   },
 };
 
@@ -49,9 +49,28 @@ const annotationServices = [
     summary: "Review and quality checks to identify inconsistencies and improve annotation reliability.",
     detail: "A dedicated QC professional reviews completed work against the project guidelines and agreed checks.",
   },
+  {
+    id: "image-video-data-labelling",
+    number: "05",
+    title: "Image & Video Data Labelling",
+    summary: "Structured visual data labelling across image and video tasks according to supplied specifications.",
+    detail: "Labelling instructions and review criteria are agreed before each engagement.",
+  },
 ];
 
 const secondaryServices = [
+  {
+    number: "08",
+    title: "Medical Transcription",
+    description: "Experienced medical transcription professionals and independent quality review for general medical documentation workflows.",
+    href: "/medical-transcription",
+  },
+  {
+    number: "09",
+    title: "US Property Title Search",
+    description: "Dedicated property record research, structured documentation and quality review support for US mortgage operations.",
+    href: "/us-property-title-search",
+  },
   {
     number: "10",
     title: "Digital Growth",
@@ -171,8 +190,8 @@ export default function Home() {
         <div className="shell home-pilot-inner">
           <div>
             <p className="eyebrow">08 / A practical first step</p>
-            <h2>Start with a <em>paid pilot.</em></h2>
-            <p>Share your data type, task guidelines, expected volume and quality requirements. We’ll discuss scope, timing and commercial terms before starting.</p>
+            <h2>Start with a <em>Defined AI Data Pilot.</em></h2>
+            <p>Discuss your annotation requirements, sample data, labelling guidelines and quality expectations. FERRAX can review the project scope and propose an appropriate pilot engagement.</p>
           </div>
           <Link className="button" href="/services/ai-data-services#pilot-form">Discuss a Paid AI Data Pilot <i aria-hidden="true">-&gt;</i></Link>
         </div>
