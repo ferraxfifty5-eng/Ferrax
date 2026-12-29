@@ -29,4 +29,34 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const metadata = overrides[slug];
   return metadata ? createPageMetadata(metadata.title, metadata.description, `/services/${slug}`) : createPageMetadata(service.name, service.problem, `/services/${slug}`);
 }
-export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; const service = services[slug]; if (!service) notFound(); return <InnerPage eyebrow={`Service / ${service.name}`} title={<>Make the next move <em>more useful.</em></>} intro={service.problem}><section className="section shell service-landing"><div className="service-hero"><div className="service-hero-copy"><p className="eyebrow">Commercial system</p><h2>Turn {service.name.toLowerCase()} into a measurable growth lever.</h2></div><div className="service-metrics">{service.outcomes.slice(0,3).map((outcome, index) => <div className="service-metric" key={outcome}><span>0{index + 1}</span><strong>{outcome}</strong></div>)}<div className="service-metric service-metric-cta"><span>Delivery</span><strong>{service.deliverables.length} core workstreams</strong></div></div></div><div className="detail-shell"><div className="detail-panel"><p className="eyebrow">What we build around</p><div className="industry-detail">{service.capabilities.map((capability, index) => <div key={capability}><span>0{index + 1}</span><strong>{capability}</strong></div>)}</div></div><div className="detail-panel accent-panel"><p className="eyebrow">What changes</p><ul className="detail-list">{service.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul></div></div><div className="detail-grid"><div className="detail-card"><p className="eyebrow">Delivery shape</p><ul className="detail-list">{service.deliverables.map((deliverable) => <li key={deliverable}>{deliverable}</li>)}</ul></div><div className="detail-card"><p className="eyebrow">Operating model</p><p>We scope the work based on business goals, customer behaviour and the system already in place. The result is a solution that fits your market, your team and the decisions you need to make next.</p></div></div></section></InnerPage>; }
+export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const service = services[slug];
+  if (!service) notFound();
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `${service.name} by FERRAX`,
+    description: service.problem,
+    provider: { "@type": "Organization", name: "FERRAX", url: "https://www.ferrax.in" },
+  };
+
+  return <InnerPage eyebrow={`Service / ${service.name}`} title={<>{service.name} <em>Services</em></>} intro={service.problem}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+    <section className="section shell service-landing">
+      <div className="service-hero">
+        <div className="service-hero-copy"><p className="eyebrow">FERRAX delivery scope</p><h2>{service.name}: <em>practical support around your goals.</em></h2></div>
+        <div className="service-metrics">{service.outcomes.slice(0,3).map((outcome, index) => <div className="service-metric" key={outcome}><span>0{index + 1}</span><strong>{outcome}</strong></div>)}<div className="service-metric service-metric-cta"><span>Delivery</span><strong>{service.deliverables.length} core workstreams</strong></div></div>
+      </div>
+      <div className="detail-shell">
+        <div className="detail-panel"><p className="eyebrow">What we build around</p><div className="industry-detail">{service.capabilities.map((capability, index) => <div key={capability}><span>0{index + 1}</span><strong>{capability}</strong></div>)}</div></div>
+        <div className="detail-panel accent-panel"><p className="eyebrow">What changes</p><ul className="detail-list">{service.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul></div>
+      </div>
+      <div className="detail-grid">
+        <div className="detail-card"><p className="eyebrow">Delivery shape</p><ul className="detail-list">{service.deliverables.map((deliverable) => <li key={deliverable}>{deliverable}</li>)}</ul></div>
+        <div className="detail-card"><p className="eyebrow">Operating model</p><p>We scope the work based on business goals, customer behaviour and the system already in place. The result is a solution that fits your market, your team and the decisions you need to make next.</p></div>
+      </div>
+    </section>
+  </InnerPage>;
+}

@@ -11,8 +11,9 @@ export const metadata: Metadata = {
     description: "Software, SaaS, API integration, automation and CRM implementation shaped around your business.",
     url: "/technology",
     type: "website",
+    images: [{ url: "/logo.png", width: 120, height: 120, alt: "FERRAX" }],
   },
-  twitter: { card: "summary", title: "Technology Partnerships | FERRAX", description: "Software, SaaS, API integration, automation and CRM implementation." },
+  twitter: { card: "summary", title: "Technology Partnerships | FERRAX", description: "Software, SaaS, API integration, automation and CRM implementation.", images: ["/logo.png"] },
 };
 
 const capabilities = [

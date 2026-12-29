@@ -4,19 +4,21 @@ import { SiteFooter } from "@/components/inner-page";
 import { HeroVideo } from "@/components/hero-video";
 
 export const metadata: Metadata = {
-  title: "FERRAX | AI Data Services & Data Annotation Partner",
-  description: "FERRAX provides image annotation, video annotation, bounding-box labelling and quality-controlled AI data services for technology companies and outsourcing partners.",
+  title: "FERRAX | AI Data Services & Business Solutions",
+  description: "FERRAX provides AI data annotation, digital marketing, B2B lead generation, website development, technology solutions and specialized business operations.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "FERRAX | AI Data Services & Data Annotation Partner",
-    description: "FERRAX provides image annotation, video annotation, bounding-box annotation and quality-controlled data services.",
+    title: "FERRAX | AI Data Services & Business Solutions",
+    description: "FERRAX provides AI data annotation, digital marketing, B2B lead generation, website development, technology solutions and specialized business operations.",
     url: "/",
     type: "website",
+    images: [{ url: "/logo.png", width: 120, height: 120, alt: "FERRAX" }],
   },
   twitter: {
     card: "summary",
-    title: "FERRAX | AI Data Services & Data Annotation Partner",
-    description: "FERRAX provides image annotation, video annotation, bounding-box annotation and quality-controlled data services.",
+    title: "FERRAX | AI Data Services & Business Solutions",
+    description: "FERRAX provides AI data annotation, digital marketing, B2B lead generation, website development, technology solutions and specialized business operations.",
+    images: ["/logo.png"],
   },
 };
 
@@ -60,34 +62,70 @@ const annotationServices = [
 
 const secondaryServices = [
   {
+    number: "06",
+    title: "Digital Marketing",
+    description: "Strategy, SEO, social media, performance marketing and campaign management for online brand growth.",
+    href: "/services/digital-marketing",
+  },
+  {
+    number: "07",
+    title: "B2B Lead Generation",
+    description: "Prospect research, decision-maker identification, qualification and appointment-setting support.",
+    href: "/services/lead-generation",
+  },
+  {
     number: "08",
-    title: "Medical Transcription",
-    description: "Experienced medical transcription professionals and independent quality review for general medical documentation workflows.",
-    href: "/medical-transcription",
+    title: "Branding & Creative",
+    description: "Brand identity, logo design, marketing creatives, presentations and promotional collateral.",
+    href: "/services/branding",
   },
   {
     number: "09",
-    title: "US Property Title Search",
-    description: "Dedicated property record research, structured documentation and quality review support for US mortgage operations.",
-    href: "/us-property-title-search",
+    title: "Website Development",
+    description: "Responsive business websites, landing pages, maintenance, implementation and SEO foundations.",
+    href: "/services/web-development",
   },
   {
     number: "10",
-    title: "Digital Growth",
-    description: "Digital growth services remain available as a secondary FERRAX capability.",
-    href: "/digital-growth",
+    title: "E-commerce",
+    description: "E-commerce website development, online store setup, catalogue structure and digital commerce improvements.",
+    href: "/services/e-commerce",
   },
   {
     number: "11",
-    title: "Technology",
-    description: "Technology partnerships and software support, scoped to the needs of each engagement.",
+    title: "Technology Solutions",
+    description: "AI, CRM, API integration, SaaS, web application and technology consulting partnerships.",
     href: "/technology",
   },
   {
     number: "12",
-    title: "Automation",
-    description: "CRM and workflow automation support for business operations.",
+    title: "Business Process Automation",
+    description: "Workflow, CRM and repetitive-task automation with API and AI-assisted approaches.",
     href: "/services/crm-automation",
+  },
+  {
+    number: "13",
+    title: "Technology Partnerships",
+    description: "Software development, AI project and enterprise technology collaboration partnerships.",
+    href: "/technology",
+  },
+  {
+    number: "14",
+    title: "Medical Transcription",
+    description: "Specialized English medical transcription support with 13+ years of experience and a separate quality-review workflow.",
+    href: "/medical-transcription",
+  },
+  {
+    number: "15",
+    title: "US Property Title Search",
+    description: "US property record research, structured documentation and quality review support.",
+    href: "/us-property-title-search",
+  },
+  {
+    number: "16",
+    title: "Event Promotion & Distribution",
+    description: "Event research, listing submissions, calendar distribution, verification and reporting.",
+    href: "/services/event-promotion-distribution",
   },
 ];
 
@@ -104,8 +142,8 @@ export default function Home() {
             <Link className="text-link" href="/services/ai-data-services">Explore our AI data services <i aria-hidden="true">-&gt;</i></Link>
           </div>
           <div className="hero-trust-row" aria-label="AI annotation delivery summary">
-            <div><strong>3</strong><span>Annotation workers</span></div>
-            <div><strong>1</strong><span>Dedicated QC professional</span></div>
+            <div><strong>Annotation</strong><span>Guideline-led delivery</span></div>
+            <div><strong>QC</strong><span>Dedicated quality review</span></div>
             <div><strong>Pilot</strong><span>Scoped before delivery</span></div>
           </div>
         </div>
@@ -132,7 +170,7 @@ export default function Home() {
           <div className="section-heading">
             <p className="eyebrow">02 / Primary business</p>
             <h2 id="home-ai-title">AI Data Services</h2>
-            <p>Image and video annotation operations supported by a dedicated three-person annotation team and one QC professional. Project scope and available capacity are confirmed before work begins.</p>
+            <p>Image and video annotation operations with separate annotation execution and quality-control workflows. Project scope and availability are confirmed before work begins.</p>
           </div>
           <div className="home-annotation-grid">
             {annotationServices.map((service) => (
@@ -170,8 +208,8 @@ export default function Home() {
           </div>
           <div className="home-why-grid">
             {[
-              ["Dedicated annotation delivery team", "Three annotation workers are currently assigned to annotation delivery."],
-              ["Dedicated QC support", "One QC professional supports review against agreed project guidelines."],
+              ["Structured annotation delivery", "Annotation execution is organized around the supplied guidelines and project scope."],
+              ["Dedicated QC support", "Completed work receives quality review against agreed project guidelines."],
               ["Structured annotation workflow", "Task instructions, sample data, scope and review criteria are discussed before delivery."],
               ["Accuracy and consistency focus", "Quality checks are shaped around the supplied guidelines; outcomes are not assumed in advance."],
               ["Paid pilot discussions", "A paid pilot can be scoped before considering a longer-term engagement."],
@@ -202,7 +240,7 @@ export default function Home() {
           <div>
             <p className="eyebrow">09 / Secondary service</p>
             <h2>Event Promotion &amp; Distribution Operations</h2>
-            <p>Operational support for event research, listing submissions, verification and calendar updates—delivered by a separate dedicated five-member event operations team.</p>
+            <p>Operational support for event research, listing submissions, verification and calendar updates.</p>
           </div>
           <Link className="button" href="/services/event-promotion-distribution">Explore Event Operations <i aria-hidden="true">-&gt;</i></Link>
         </div>

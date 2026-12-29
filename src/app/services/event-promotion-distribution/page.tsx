@@ -21,11 +21,13 @@ export const metadata: Metadata = {
     description: "Structured event research, distribution, listing verification and calendar operations support.",
     url: "/services/event-promotion-distribution",
     type: "website",
+    images: [{ url: "/logo.png", width: 120, height: 120, alt: "FERRAX" }],
   },
   twitter: {
     card: "summary",
     title: "Event Promotion & Distribution Operations | FERRAX",
     description: "Structured event research, distribution, listing verification and calendar operations support.",
+    images: ["/logo.png"],
   },
 };
 
@@ -138,8 +140,8 @@ export default function EventPromotionDistributionPage() {
         <div className="shell event-two-column">
           <div>
             <p className="eyebrow">03 / Our Delivery Approach</p>
-            <h2>A dedicated <em>five-member team.</em></h2>
-            <p>FERRAX has a dedicated five-member event operations team, separate from the AI annotation delivery team.</p>
+            <h2>Structured event <em>operations.</em></h2>
+            <p>Event research and distribution workflows are organized separately from AI annotation delivery.</p>
           </div>
           <div className="event-engagement">
             <h3>Available engagement models</h3>

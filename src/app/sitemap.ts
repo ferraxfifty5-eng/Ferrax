@@ -3,6 +3,7 @@ import { blogPosts } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ferrax.in";
+  const updatedAt = "2026-12-29";
   const paths = [
     "",
     "/services/ai-data-services",
@@ -41,7 +42,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return paths.map((path) => ({
     url: `${siteUrl}${path}`,
-    lastModified: new Date(),
+    lastModified: path.startsWith("/blog/")
+      ? blogPosts.find((post) => `/blog/${post.slug}` === path)?.date ?? updatedAt
+      : updatedAt,
     changeFrequency: "monthly",
     priority: path === "" ? 1 : path === "/services/ai-data-services" ? 0.95 : path === "/services/event-promotion-distribution" ? 0.85 : 0.7,
   }));

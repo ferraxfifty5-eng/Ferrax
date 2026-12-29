@@ -8,11 +8,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ferrax.in";
 
 export const metadata: Metadata = {
   title: {
-    default: "FERRAX | AI Data Services & Business Operations Partner",
+    default: "FERRAX | AI Data Services & Business Solutions",
     template: "%s | FERRAX",
   },
   description:
-    "FERRAX provides image annotation, video annotation, bounding-box annotation and quality-controlled data services, alongside specialized outsourcing operations.",
+    "FERRAX provides AI data annotation, digital marketing, B2B lead generation, website development, technology solutions and specialized business operations.",
   metadataBase: new URL(siteUrl),
   robots: {
     index: true,
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "FERRAX | AI Data Services & Business Operations Partner",
-    description: "FERRAX provides image annotation, video annotation, bounding-box annotation and quality-controlled data services.",
+    title: "FERRAX | AI Data Services & Business Solutions",
+    description: "FERRAX provides AI data annotation, digital marketing, B2B lead generation, website development, technology solutions and specialized business operations.",
     url: siteUrl,
     siteName: "FERRAX",
     type: "website",
@@ -53,7 +53,8 @@ const organizationSchema = {
   "@type": "Organization",
   name: "FERRAX",
   url: siteUrl,
-  description: "AI Data Services and specialized outsourcing operations, including image and video annotation, medical transcription and US property title search.",
+  logo: `${siteUrl}/logo.png`,
+  description: "FERRAX is an AI Data Services and Business Solutions brand providing specialized data operations and a broader portfolio of digital, technology, business and operational services.",
   areaServed: ["United States", "United Kingdom", "United Arab Emirates", "Europe", "India"],
   email: "parthikrishna@ferrax.in",
   contactPoint: {

@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     description: "Digital marketing, SEO, performance marketing, social media and website development.",
     url: "/digital-growth",
     type: "website",
+    images: [{ url: "/logo.png", width: 120, height: 120, alt: "FERRAX" }],
   },
   twitter: { card: "summary", title: "Digital Growth Services | FERRAX", description: "Digital marketing, SEO, performance marketing, social media and website development." },
 };

@@ -17,12 +17,17 @@ const allowedSampleTypes = new Set(["image/jpeg", "image/png", "image/webp", "vi
 const aiDataDatasetTypes = new Set(["Image", "Video", "Image and video"]);
 const contactServices = new Set([
   "AI Data Services",
+  "Digital Marketing",
+  "B2B Lead Generation",
+  "Branding & Creative",
+  "Website Development",
+  "E-commerce",
+  "Technology Solutions",
+  "Business Process Automation",
+  "Technology Partnerships",
+  "Event Promotion & Distribution Operations",
   "Medical Transcription",
   "US Property Title Search",
-  "Event Promotion & Distribution Operations",
-  "Digital Growth",
-  "Technology",
-  "Automation",
   "Other Enquiries",
 ]);
 const contactEngagementTypes = new Set([

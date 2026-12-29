@@ -19,12 +19,17 @@ export const metadata: Metadata = {
 
 const serviceCategories = [
   "AI Data Services",
+  "Digital Marketing",
+  "B2B Lead Generation",
+  "Branding & Creative",
+  "Website Development",
+  "E-commerce",
+  "Technology Solutions",
+  "Business Process Automation",
+  "Technology Partnerships",
+  "Event Promotion & Distribution Operations",
   "Medical Transcription",
   "US Property Title Search",
-  "Event Promotion & Distribution Operations",
-  "Digital Growth",
-  "Technology",
-  "Automation",
   "Other Enquiries",
 ];
 

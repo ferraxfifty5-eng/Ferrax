@@ -23,11 +23,13 @@ export const metadata: Metadata = {
     description: "Image annotation, video annotation, bounding-box labelling and quality-focused annotation operations.",
     url: "/services/ai-data-services",
     type: "website",
+    images: [{ url: "/logo.png", width: 120, height: 120, alt: "FERRAX" }],
   },
   twitter: {
     card: "summary",
     title: "AI Data Services | Image & Video Annotation | FERRAX",
     description: "Image annotation, video annotation, bounding-box labelling and annotation quality control.",
+    images: ["/logo.png"],
   },
 };
 
@@ -119,12 +121,12 @@ export default function AiDataServicesPage() {
           <div>
             <p className="eyebrow">02 / Delivery team</p>
             <h2>A dedicated team for <em>focused delivery.</em></h2>
-            <p>Our current annotation delivery team consists of three annotation workers and one QC professional. Project fit, available capacity, workflow and scope are confirmed before work begins.</p>
+            <p>Annotation execution is organized separately from dedicated quality-control review. Project fit, availability, workflow and scope are confirmed before work begins.</p>
           </div>
           <div className="ai-team-details">
-            <div><strong>3</strong><span>Annotation workers</span></div>
-            <div><strong>1</strong><span>QC professional</span></div>
-            <p>Team capacity is assessed against the requested volume and timeline. No certification, prior project history or larger delivery capacity is implied.</p>
+            <div><strong>Execution</strong><span>Annotation delivery</span></div>
+            <div><strong>Review</strong><span>Quality control</span></div>
+            <p>Project availability is assessed against the requested volume and timeline. No certification or prior project history is implied.</p>
           </div>
         </div>
       </section>

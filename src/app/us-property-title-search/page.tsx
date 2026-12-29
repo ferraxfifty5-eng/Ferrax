@@ -21,11 +21,13 @@ export const metadata: Metadata = {
     description: "Property record research, structured documentation and quality review support for US mortgage operations.",
     url: "/us-property-title-search",
     type: "website",
+    images: [{ url: "/logo.png", width: 120, height: 120, alt: "FERRAX" }],
   },
   twitter: {
     card: "summary",
     title: "US Property Title Search Services | FERRAX",
     description: "Property record research, structured documentation and quality review support for US mortgage operations.",
+    images: ["/logo.png"],
   },
 };
 
@@ -114,16 +116,17 @@ export default function PropertyTitleSearchPage() {
       <section className="specialized-section specialized-team-section">
         <div className="shell specialized-team-grid">
           <div>
-            <p className="eyebrow">02 / Proposed delivery structure</p>
+            <p className="eyebrow">02 / Verified delivery structure</p>
             <h2>Dedicated project execution and quality review.</h2>
-            <p>FERRAX follows a focused delivery structure designed for reliable and scalable operations. Our initial team structure supports dedicated project execution, operational supervision and quality review.</p>
-            <p>This service is research and documentation support, not legal advice.</p>
+            <p>FERRAX follows a focused delivery structure for US property record research and documentation support. The verified team structure supports dedicated project execution, operational supervision and quality review.</p>
+            <p><strong>Important:</strong> FERRAX is not a law firm, title insurer or legal adviser. This service provides research and documentation support only, not legal advice or certification of title.</p>
           </div>
-          <div className="specialized-team-stats">
-            <div><strong>2</strong><span>Title Search Associates</span></div>
-            <div><strong>1</strong><span>Team Lead</span></div>
-            <div><strong>1</strong><span>Quality Control Professional</span></div>
-          </div>
+          <ul className="specialized-check-list">
+            <li>Property record research</li>
+            <li>Operational supervision</li>
+            <li>Documentation review</li>
+            <li>Quality-control workflow</li>
+          </ul>
         </div>
       </section>
 

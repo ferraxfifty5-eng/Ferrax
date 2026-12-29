@@ -21,11 +21,13 @@ export const metadata: Metadata = {
     description: "English medical audio transcription and independent quality review for healthcare outsourcing partners.",
     url: "/medical-transcription",
     type: "website",
+    images: [{ url: "/logo.png", width: 120, height: 120, alt: "FERRAX" }],
   },
   twitter: {
     card: "summary",
     title: "Medical Transcription Services | FERRAX",
     description: "English medical audio transcription and independent quality review for healthcare outsourcing partners.",
+    images: ["/logo.png"],
   },
 };
 
@@ -48,7 +50,7 @@ export default function MedicalTranscriptionPage() {
           <p className="eyebrow"><span className="pulse" /> FERRAX / Specialized Operations</p>
           <h1>Medical Transcription Services</h1>
           <h2>Reliable Medical Documentation Support for Healthcare Organizations</h2>
-          <p className="lede">FERRAX provides experienced medical transcription professionals, English audio transcription and independent quality review to support healthcare documentation workflows and outsourcing partnerships.</p>
+          <p className="lede">FERRAX provides a specialized medical transcription team with 13+ years of experience, English audio transcription capability and independent quality review for healthcare documentation workflows and outsourcing partnerships.</p>
           <div className="hero-actions">
             <Link className="button" href="/contact?service=Medical%20Transcription">Discuss a Medical Transcription Project <i aria-hidden="true">-&gt;</i></Link>
             <Link className="text-link" href="/services">Explore Our Services <i aria-hidden="true">-&gt;</i></Link>
@@ -103,11 +105,11 @@ export default function MedicalTranscriptionPage() {
           <div>
             <p className="eyebrow">02 / Confirmed team information</p>
             <h2>An experienced team structure.</h2>
-            <p>FERRAX has an experienced medical transcription team with 5+ available team members, English medical audio capability and a general medical transcription specialization.</p>
+            <p>FERRAX has a specialized medical transcription team with 13+ years of experience. We offer English medical audio transcription capability, general medical transcription specialization and a separate quality-control workflow.</p>
+            <p className="draft-notice"><strong>Security and sensitive-data notice:</strong> appropriate security infrastructure, privacy controls, access controls and contractual arrangements still need to be established. Do not submit or transmit sensitive patient data unless those arrangements are in place and explicitly approved.</p>
           </div>
           <ul className="specialized-check-list">
             <li>Experienced medical transcription team</li>
-            <li>5+ available team members</li>
             <li>English medical audio capability</li>
             <li>General medical transcription specialization</li>
             <li>Separate quality-control process</li>

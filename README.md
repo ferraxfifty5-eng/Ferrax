@@ -43,7 +43,7 @@ This project is intentionally set up to avoid exposing secrets in client code. C
 
 AI project sample files are optional and limited to 5 MB (JPEG, PNG, WebP, MP4, MOV, JSON or CSV). They are accepted only when `CONTACT_WEBHOOK_URL` is configured, and the original file is forwarded to that endpoint as multipart form data with a `submission` JSON field and a `sampleFile` file field. The upload is not retained by the website. Ensure the webhook is an authenticated, access-controlled intake service before enabling this option.
 
-The pilot form offers a free-text budget range and does not quote or promise fixed pricing. No WhatsApp link is shown because no verified business number is configured in the project.
+The pilot form offers a free-text budget range and does not quote or promise fixed pricing. The WhatsApp link is shown only with the number configured in `src/lib/contact.ts`; verify it as an authorized FERRAX business number before public launch.
 
 ## Routes
 
