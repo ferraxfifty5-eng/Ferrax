@@ -31,11 +31,13 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "FERRAX",
     type: "website",
+    images: [{ url: "/logo.png", width: 120, height: 120, alt: "FERRAX" }],
   },
   twitter: {
     card: "summary",
     title: "FERRAX AI Data Services",
     description: "Image annotation, video annotation, bounding-box labelling and data annotation quality control.",
+    images: ["/logo.png"],
   },
   icons: {
     icon: [{ url: "/favicon.ico", type: "image/x-icon", sizes: "any" }],
@@ -51,7 +53,7 @@ const organizationSchema = {
   "@type": "Organization",
   name: "FERRAX",
   url: siteUrl,
-  description: "Image annotation, video annotation, bounding-box labelling and data annotation quality control, with separate event distribution operations.",
+  description: "AI Data Services and specialized outsourcing operations, including image and video annotation, medical transcription and US property title search.",
   areaServed: ["United States", "United Kingdom", "United Arab Emirates", "Europe", "India"],
   email: "parthikrishna@ferrax.in",
   contactPoint: {

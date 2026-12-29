@@ -2,15 +2,30 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/inner-page";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ferrax.in";
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "US Property Title Search Services",
+  serviceType: ["Property ownership record research", "Historical property record review", "Property information extraction", "Documentation and data processing", "Quality control"],
+  provider: { "@type": "Organization", name: "FERRAX", url: siteUrl },
+  description: "US property record research and structured documentation support for mortgage BPOs and title service providers.",
+};
+
 export const metadata: Metadata = {
   title: "US Property Title Search Services",
   description: "FERRAX provides US property title search support, property record research, structured documentation and quality control for mortgage BPOs and title service providers.",
-  alternates: { canonical: "/us-property-title-search/" },
+  alternates: { canonical: "/us-property-title-search" },
   openGraph: {
     title: "US Property Title Search Services | FERRAX",
     description: "Property record research, structured documentation and quality review support for US mortgage operations.",
-    url: "/us-property-title-search/",
+    url: "/us-property-title-search",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "US Property Title Search Services | FERRAX",
+    description: "Property record research, structured documentation and quality review support for US mortgage operations.",
   },
 };
 
@@ -32,6 +47,7 @@ const capabilityGroups = [
 export default function PropertyTitleSearchPage() {
   return (
     <main className="specialized-service-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <header className="specialized-hero specialized-hero-animated shell">
         <div className="specialized-hero-content">
           <p className="eyebrow"><span className="pulse" /> FERRAX / Specialized Operations</p>

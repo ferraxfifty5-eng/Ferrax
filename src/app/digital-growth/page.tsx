@@ -3,7 +3,7 @@ import Link from "next/link";
 import { InnerPage } from "@/components/inner-page";
 
 export const metadata: Metadata = {
-  title: "Digital Growth, SEO and Website Development",
+  title: "Digital Growth & Website Services | FERRAX",
   description: "FERRAX digital growth services include digital marketing, SEO, performance marketing, social media and website development.",
   alternates: { canonical: "/digital-growth" },
   openGraph: {

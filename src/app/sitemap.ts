@@ -38,10 +38,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogPosts.map((post) => `/blog/${post.slug}`),
     "/contact",
     "/free-growth-audit",
-    "/privacy-policy",
-    "/terms",
-    "/cookie-policy",
-    "/intellectual-property",
   ];
   return paths.map((path) => ({
     url: `${siteUrl}${path}`,

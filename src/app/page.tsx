@@ -4,18 +4,18 @@ import { SiteFooter } from "@/components/inner-page";
 import { HeroVideo } from "@/components/hero-video";
 
 export const metadata: Metadata = {
-  title: "FERRAX | AI Data Services & Business Operations Partner",
-  description: "FERRAX provides image annotation, video annotation, bounding-box annotation and quality-controlled data services, alongside specialized outsourcing operations.",
+  title: "FERRAX | AI Data Services & Data Annotation Partner",
+  description: "FERRAX provides image annotation, video annotation, bounding-box labelling and quality-controlled AI data services for technology companies and outsourcing partners.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "FERRAX | AI Data Services & Business Operations Partner",
+    title: "FERRAX | AI Data Services & Data Annotation Partner",
     description: "FERRAX provides image annotation, video annotation, bounding-box annotation and quality-controlled data services.",
     url: "/",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "FERRAX | AI Data Services & Business Operations Partner",
+    title: "FERRAX | AI Data Services & Data Annotation Partner",
     description: "FERRAX provides image annotation, video annotation, bounding-box annotation and quality-controlled data services.",
   },
 };

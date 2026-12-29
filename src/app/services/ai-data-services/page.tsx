@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AiDataServicesPage from "@/app/ai-data-services/page";
 
 export const metadata: Metadata = {
-  title: "AI Data Services | Image & Video Annotation",
+  title: { absolute: "AI Data Services | Image & Video Annotation | FERRAX" },
   description: "FERRAX provides image annotation, video annotation, bounding-box annotation and quality-controlled data labelling for AI companies and data operations partners.",
   alternates: { canonical: "/services/ai-data-services" },
   openGraph: {

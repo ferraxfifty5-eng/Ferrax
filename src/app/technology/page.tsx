@@ -3,7 +3,7 @@ import Link from "next/link";
 import { InnerPage } from "@/components/inner-page";
 
 export const metadata: Metadata = {
-  title: "Technology Partnerships and Business Automation",
+  title: "Technology & Automation Services | FERRAX",
   description: "FERRAX technology partnerships for AI development, software and SaaS development, API integration, business automation and CRM implementation.",
   alternates: { canonical: "/technology" },
   openGraph: {

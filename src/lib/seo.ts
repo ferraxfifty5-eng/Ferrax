@@ -4,7 +4,7 @@ export function createPageMetadata(title: string, description: string, path: str
   const brandedTitle = `${title} | FERRAX`;
 
   return {
-    title,
+    title: { absolute: `${title} | FERRAX` },
     description,
     alternates: { canonical: path },
     openGraph: {
@@ -13,11 +13,13 @@ export function createPageMetadata(title: string, description: string, path: str
       url: path,
       siteName: "FERRAX",
       type: "website",
+      images: [{ url: "/logo.png", width: 120, height: 120, alt: "FERRAX" }],
     },
     twitter: {
       card: "summary",
       title: brandedTitle,
       description,
+      images: ["/logo.png"],
     },
   };
 }

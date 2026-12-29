@@ -53,7 +53,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
   return <InnerPage eyebrow={`Blog / ${post.category} / ${post.readingTime}`} title={<>{post.title}</>} intro={post.summary}>
     <article className="section shell legal-copy blog-article">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      {post.featuredImage && <Image alt={`${post.title} - FERRAX B2B growth services`} className="blog-featured-image" height={1536} priority src={post.featuredImage} sizes="(max-width: 720px) 100vw, 720px" width={1024} />}
+      {post.featuredImage && <Image alt={`${post.title} — FERRAX business growth insight`} className="blog-featured-image" height={1536} priority src={post.featuredImage} sizes="(max-width: 720px) 100vw, 720px" width={1024} />}
       <p className="eyebrow">{new Intl.DateTimeFormat("en-IN", { dateStyle: "long" }).format(new Date(`${post.date}T00:00:00`))} / {post.author}</p>
       {post.sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>)}
       {post.callToAction && <a className="button" href={post.callToAction.href}>{post.callToAction.label}<i>-&gt;</i></a>}

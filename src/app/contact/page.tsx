@@ -5,8 +5,8 @@ import { Form } from "@/components/contact-form";
 import { whatsappUrl } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Business and Project Enquiries",
-  description: "Contact FERRAX for AI Data Services, event promotion and distribution operations, technology partnerships, digital growth and automation.",
+  title: { absolute: "Contact FERRAX | AI Data & Outsourcing Partnerships" },
+  description: "Contact FERRAX to discuss AI data annotation, medical transcription, US property title search and specialized outsourcing partnerships.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact FERRAX",

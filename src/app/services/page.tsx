@@ -4,9 +4,11 @@ import type { Metadata } from "next";
 
 const slugs: Record<string, string> = { "Digital Marketing": "digital-marketing", SEO: "seo", "Local SEO": "seo", "Social Media": "social-media-marketing", "Content Marketing": "digital-marketing", "Performance Marketing": "performance-marketing", "Lead Generation": "lead-generation", "Website Development": "web-development", "E-commerce": "e-commerce", "Landing Pages": "web-development", "Business Software": "web-development", "API Integrations": "crm-automation", CRM: "crm-automation", "WhatsApp Automation": "crm-automation", "Email Automation": "crm-automation", "Workflow Automation": "crm-automation", "AI Agents": "ai-solutions", "Lead Qualification": "lead-generation", Branding: "branding", "Graphic Design": "branding", Video: "branding", Reels: "branding", "Ad Creatives": "branding", Copywriting: "digital-marketing" };
 export const metadata: Metadata = {
-  title: "AI Data, Event Operations & Business Services",
-  description: "Explore FERRAX AI data services, event promotion and distribution operations, digital growth, technology and automation.",
+  title: { absolute: "Our Services | AI Data & Business Outsourcing | FERRAX" },
+  description: "Explore FERRAX services including AI data annotation, medical transcription, US property title search, event operations and technology solutions.",
   alternates: { canonical: "/services" },
+  openGraph: { title: "Our Services | AI Data & Business Outsourcing | FERRAX", description: "AI data annotation, medical transcription, US property title search, event operations and technology solutions.", url: "/services", type: "website" },
+  twitter: { card: "summary", title: "Our Services | AI Data & Business Outsourcing | FERRAX", description: "Explore FERRAX AI data and specialized business outsourcing services." },
 };
 
 const primaryServiceLinks = [

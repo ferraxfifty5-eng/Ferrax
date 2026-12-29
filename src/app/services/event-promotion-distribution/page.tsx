@@ -13,8 +13,8 @@ const serviceSchema = {
 };
 
 export const metadata: Metadata = {
-  title: "Event Promotion & Distribution Operations",
-  description: "Event research, listing submissions, verification, calendar management and operational reporting from FERRAX’s dedicated event operations team.",
+  title: "Event Promotion & Distribution Services | FERRAX",
+  description: "FERRAX provides event promotion and distribution operations, event listing submissions and structured event calendar management support.",
   alternates: { canonical: "/services/event-promotion-distribution" },
   openGraph: {
     title: "Event Promotion & Distribution Operations | FERRAX",

@@ -2,8 +2,8 @@ import { InnerPage } from "@/components/inner-page";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata(
-  "Pricing and Engagement Scope",
-  "Review indicative FERRAX digital growth packages. AI data annotation and pilot pricing are agreed after project scope review.",
+  "FERRAX Pricing | Project-Based Service Engagements",
+  "Discuss project-based AI data annotation, outsourcing and digital service requirements with FERRAX. Pricing depends on scope, volume and delivery needs.",
   "/pricing",
 );
 

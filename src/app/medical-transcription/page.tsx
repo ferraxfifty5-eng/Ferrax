@@ -2,15 +2,30 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/inner-page";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ferrax.in";
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Medical Transcription Services",
+  serviceType: ["English medical audio transcription", "General medical transcription", "Clinical notes transcription", "Medical report transcription", "Independent quality review"],
+  provider: { "@type": "Organization", name: "FERRAX", url: siteUrl },
+  description: "English medical audio transcription and independent quality review for general medical documentation workflows.",
+};
+
 export const metadata: Metadata = {
   title: "Medical Transcription Services",
   description: "FERRAX provides English medical audio transcription, general medical documentation, clinical report transcription and independent quality review for healthcare outsourcing partners.",
-  alternates: { canonical: "/medical-transcription/" },
+  alternates: { canonical: "/medical-transcription" },
   openGraph: {
     title: "Medical Transcription Services | FERRAX",
     description: "English medical audio transcription and independent quality review for healthcare outsourcing partners.",
-    url: "/medical-transcription/",
+    url: "/medical-transcription",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Medical Transcription Services | FERRAX",
+    description: "English medical audio transcription and independent quality review for healthcare outsourcing partners.",
   },
 };
 
@@ -27,6 +42,7 @@ const capabilities = [
 export default function MedicalTranscriptionPage() {
   return (
     <main className="specialized-service-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <header className="specialized-hero specialized-hero-animated shell">
         <div className="specialized-hero-content">
           <p className="eyebrow"><span className="pulse" /> FERRAX / Specialized Operations</p>
